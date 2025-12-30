@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  server:
+    build: ./server
+    ports:
+      - "5000:5000"
+    environment:
+      - DATABASE_URL=postgresql://neondb_owner:npg_JpoftxMX0b1m@ep-square-cherry-adke6k61-pooler.c-2.us-east-1.aws.neon.tech/neondb?sslmode=require
+      - JWT_SECRET=supersecretkey123
+      - PORT=5000
+
+  client:
+    build: ./client
+    ports:
+      - "80:80"
+    depends_on:
+      - server
